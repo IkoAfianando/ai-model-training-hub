@@ -1,0 +1,11 @@
+services:
+  ml-toolbox:
+    build: .
+    container_name: ml-toolbox
+    # 'tty: true' menjaga container tetap berjalan
+    tty: true
+    volumes:
+      # Volume untuk menyinkronkan kode, data, dan model
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./models:/app/models
